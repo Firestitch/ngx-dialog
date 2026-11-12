@@ -15,7 +15,7 @@ import { FsLabelModule } from '@firestitch/label';
 import { FsExampleModule } from '@firestitch/example';
 import { FsMessageModule } from '@firestitch/message';
 import { FsScrollbarModule } from '@firestitch/scrollbar';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withRouterConfig } from '@angular/router';
 import { AppComponent } from './app/app.component';
 
 if (environment.production) {
@@ -24,7 +24,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
     providers: [
-        importProvidersFrom(CommonModule, BrowserModule, FormsModule, MatDialogModule, FsFormModule, FsLabelModule, FsDialogModule, FsExampleModule.forRoot(), FsMessageModule.forRoot(), FsScrollbarModule.forRoot()),
+        importProvidersFrom(CommonModule, BrowserModule, FormsModule, MatDialogModule, FsFormModule, FsLabelModule, FsDialogModule.forRoot(), FsExampleModule.forRoot(), FsMessageModule.forRoot(), FsScrollbarModule.forRoot()),
         {
             provide: FS_DAILOG_CONFIG,
             useValue: {
@@ -42,7 +42,9 @@ bootstrapApplication(AppComponent, {
                 path: '',
                 loadChildren: () => import("./app/invoices-example/invoices.module").then((m) => m.InvoicesModule),
             },
-        ]),
+        ],
+        // Lets a routed dialog close by going back to the list rather than pushing it again
+        withRouterConfig({ canceledNavigationResolution: 'computed' })),
     ]
 })
   .catch(err => console.error(err));

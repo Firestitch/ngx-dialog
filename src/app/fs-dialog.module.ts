@@ -1,4 +1,4 @@
-import { ModuleWithProviders, NgModule } from '@angular/core';
+import { ENVIRONMENT_INITIALIZER, inject, ModuleWithProviders, NgModule } from '@angular/core';
 
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 
@@ -7,6 +7,7 @@ import { FsDialogComponent, FsDialogRouteComponent, FsDialogTitleComponent } fro
 import {
   FsDialogSubtitleDirective, FsDialogSupertitleDirective, FsDialogTitleDirective,
 } from './directives';
+import { FsDialogHistory } from './serivces/fs-dialog-history';
 
 
 @NgModule({
@@ -41,6 +42,12 @@ export class FsDialogModule {
             autoFocus: true,
             hasBackdrop: true,
           },
+        },
+        // From the first navigation, so a routed dialog knows the page it opened over
+        {
+          provide: ENVIRONMENT_INITIALIZER,
+          multi: true,
+          useValue: () => inject(FsDialogHistory),
         },
       ],
     };

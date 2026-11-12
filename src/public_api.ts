@@ -1,6 +1,7 @@
 export { FsDialogModule } from './app/fs-dialog.module';
 
 export { FsDialog } from './app/serivces/fs-dialog';
+export { FsDialogHistory } from './app/serivces/fs-dialog-history';
 export { FsDialogRouter } from './app/serivces/fs-dialog-router';
 
 export { FsDialogTitleComponent } from './app/components/dialog-title/dialog-title.component';

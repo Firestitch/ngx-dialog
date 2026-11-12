@@ -22,6 +22,7 @@ import { filter, takeUntil } from 'rxjs/operators';
 
 
 import { IFsDialogRouteConfig } from '../../interfaces/route-data.interface';
+import { FsDialogHistory } from '../../serivces/fs-dialog-history';
 import { FsDialogRouter } from '../../serivces/fs-dialog-router';
 
 
@@ -34,6 +35,7 @@ export class FsDialogRouteComponent implements OnInit, OnDestroy {
   private _route = inject(ActivatedRoute);
   private _router = inject(Router);
   private _dialogRouter = inject(FsDialogRouter);
+  private _dialogHistory = inject(FsDialogHistory);
   private _componentFactory = inject(ComponentFactoryResolver);
   private _viewContainerRef = inject(ViewContainerRef);
   private _injector = inject(Injector);
@@ -47,6 +49,12 @@ export class FsDialogRouteComponent implements OnInit, OnDestroy {
 
   private _resizeObserver: ResizeObserver;
 
+  constructor() {
+    // Here rather than in ngOnInit: the router outlet creates this component during the
+    // navigation, and the history entry it lands on must already count as a dialog's
+    this._dialogHistory.dialogOpened();
+  }
+
   public ngOnInit(): void {
     this._listenNavigationEvents();
     this._listenBodyResize();
@@ -57,6 +65,7 @@ export class FsDialogRouteComponent implements OnInit, OnDestroy {
     this._destroy$.next(null);
     this._destroy$.complete();
     this._dialogRef.close();
+    this._dialogHistory.dialogClosed();
 
     this._resizeObserver?.disconnect();
     this._enableBodyScroll();
@@ -147,11 +156,10 @@ export class FsDialogRouteComponent implements OnInit, OnDestroy {
   }
 
   private _navigateOutFromDialog(): void {
-    const navigationPath = getPathToRouteParent(this._route);
-
-    // Do it!
-    this._router
-      .navigate([navigationPath], { relativeTo: this._route, queryParamsHandling: 'merge' });
+    this._dialogHistory.goBackTo(this._router.createUrlTree(
+      [getPathToRouteParent(this._route)],
+      { relativeTo: this._route, queryParamsHandling: 'merge' },
+    ));
   }
 
   private async _openLazyDialog(
