@@ -31,9 +31,15 @@
   !important the component's own rule wins however the selector here is
   written. Same reason the width on the buttons carries it - MatButton sets its
   own.
+
+  THE ROW IS NAMED BY ITS CLASS, .mat-mdc-dialog-actions, never by the
+  mat-dialog-actions element. Material's directive takes both forms -
+  <mat-dialog-actions> and <div mat-dialog-actions> - and puts this class on
+  either; an element selector missed every dialog written the attribute way,
+  whose footers stayed text buttons in a row while the rest took this look.
 */
 @mixin full-width-actions() {
-  mat-dialog-actions,
+  .mat-mdc-dialog-actions,
   fs-form-dialog-actions {
     flex-direction: column !important;
     flex-wrap: nowrap;
@@ -56,7 +62,7 @@
     The nested host is the row itself, so it must not also be a full-width
     "button" in its parent column - it is the container of them.
   */
-  mat-dialog-actions > fs-form-dialog-actions {
+  .mat-mdc-dialog-actions > fs-form-dialog-actions {
     width: 100%;
   }
 }
@@ -97,7 +103,7 @@
   half, for a host with no style package at all -- which has a white page.
 */
 @mixin full-width-action-appearance() {
-  mat-dialog-actions {
+  .mat-mdc-dialog-actions {
     .mdc-button {
       /* The outlined treatment, which every non-primary action takes. */
       border: var(--mat-button-outlined-outline-width, 1px) solid
@@ -114,6 +120,17 @@
         border-color: var(--fs-color-primary, #{fs-variables.$primary-color});
         background-color: var(--fs-color-primary, #{fs-variables.$primary-color});
         color: var(--fs-surface-background, #FFFFFF);
+      }
+
+      /* A disabled action (Save before anything has changed) says so in either
+         treatment: a faint label and edge, and no fill. These rules outrank
+         Material's own disabled colours, so without this a Save that cannot be
+         pressed is painted as if it could. */
+      &:disabled,
+      &.mat-mdc-button-disabled {
+        border-color: var(--fs-hairline, rgba(0, 0, 0, 0.12));
+        background-color: transparent;
+        color: var(--fs-color-text-faint, rgba(0, 0, 0, 0.38));
       }
     }
   }
