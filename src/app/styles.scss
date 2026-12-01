@@ -120,6 +120,19 @@
         border-color: var(--fs-color-primary, #{fs-variables.$primary-color});
         background-color: var(--fs-color-primary, #{fs-variables.$primary-color});
         color: var(--fs-surface-background, #FFFFFF);
+
+        /* While a form submits, @firestitch/form hides the label and draws its
+           spinner (then its tick or cross) in the primary colour, which is
+           this fill: the button showed as a blank pill. They take the label's
+           colour instead. */
+        .svg-icon-process {
+          stroke: var(--fs-surface-background, #FFFFFF);
+        }
+
+        .svg-icon-success path,
+        .svg-icon-error path {
+          fill: var(--fs-surface-background, #FFFFFF);
+        }
       }
 
       /* A disabled action (Save before anything has changed) says so in either
