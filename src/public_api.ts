@@ -10,6 +10,7 @@ export { FsDialogRouteComponent } from './app/components/route/route.component';
 export { FsDialogSubtitleDirective } from './app/directives/dialog-subtitle.directive';
 export { FsDialogSupertitleDirective } from './app/directives/dialog-supertitle.directive';
 export { FsDialogTitleDirective } from './app/directives/dialog-title.directive';
+export { FsScrollEdgesDirective } from './app/directives/scroll-edges.directive';
 export { fsDialogRoute } from './app/helpers/dialog-route';
 
 export * from './app/injectors';

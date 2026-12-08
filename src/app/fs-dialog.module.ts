@@ -5,7 +5,7 @@ import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 
 import { FsDialogComponent, FsDialogRouteComponent, FsDialogTitleComponent } from './components';
 import {
-  FsDialogSubtitleDirective, FsDialogSupertitleDirective, FsDialogTitleDirective,
+  FsDialogSubtitleDirective, FsDialogSupertitleDirective, FsDialogTitleDirective, FsScrollEdgesDirective,
 } from './directives';
 import { FsDialogHistory } from './serivces/fs-dialog-history';
 
@@ -18,6 +18,7 @@ import { FsDialogHistory } from './serivces/fs-dialog-history';
     FsDialogSubtitleDirective,
     FsDialogSupertitleDirective,
     FsDialogTitleDirective,
+    FsScrollEdgesDirective,
   ],
   exports: [
     FsDialogComponent,
@@ -26,6 +27,7 @@ import { FsDialogHistory } from './serivces/fs-dialog-history';
     FsDialogSubtitleDirective,
     FsDialogSupertitleDirective,
     FsDialogTitleDirective,
+    FsScrollEdgesDirective,
   ],
 })
 export class FsDialogModule {
